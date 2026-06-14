@@ -1,0 +1,119 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<style>
+.recognition-body {
+    background-image: linear-gradient(135deg,#6A11CB 0%,#ED0E88 100%);
+    color: #fff;
+    padding: 50px 0;
+    min-height: calc(100vh - 56px);
+}
+.page-title {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+.action-container {
+    background-image: linear-gradient(135deg,#00A9E2 0%,#A5D867 100%);
+    border-radius: 20px;
+    padding: 40px;
+}
+.match-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    overflow: hidden;
+}
+.match-card-img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+.results-title {
+    text-align: center;
+    margin-top: 50px;
+}
+</style>
+
+<div class="recognition-body">
+<div class="container">
+
+    <h1 class="page-title">Face Sketch Recognition</h1>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} text-center mt-3">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="action-container">
+                <form method="POST" enctype="multipart/form-data">
+                    <label class="form-label">Upload Sketch</label>
+                    <input class="form-control mb-3"
+                           type="file"
+                           name="sketch"
+                           required
+                           accept="image/*">
+                    <button type="submit"
+                            class="btn btn-light btn-lg w-100 fw-bold">
+                        Find Match
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% if result %}
+
+        <h2 class="results-title">Best Match Found</h2>
+
+        <div class="row justify-content-center align-items-center g-4">
+
+            <!-- LEFT: Uploaded Sketch -->
+            <div class="col-md-5">
+                <div class="match-card text-center p-3">
+                    <h5>Uploaded Sketch</h5>
+                    <img src="{{ url_for('static', filename='uploads/' + uploaded_image) }}"
+                         class="match-card-img">
+                </div>
+            </div>
+
+            <!-- RIGHT: Matched Criminal -->
+            <div class="col-md-5">
+                <div class="match-card">
+                    <img src="{{ url_for('static', filename='person_db/' + result['person'].image_path) }}"
+                         class="match-card-img">
+                    <div class="p-3">
+                        <h4>{{ result['person'].name }}</h4>
+                        <p>
+                            <strong>Details:</strong>
+                            {{ result['person'].person_details }}
+                        </p>
+                        <p>
+                            <strong>Similarity:</strong>
+                            {{ result['similarity'] }}%
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    {% elif uploaded_image and result is none %}
+
+        <h3 class="text-center mt-5 text-white">
+            No matching criminal found in database
+        </h3>
+
+    {% endif %}
+
+</div>
+</div>
+
+{% endblock %}

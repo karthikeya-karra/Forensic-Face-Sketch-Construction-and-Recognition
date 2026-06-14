@@ -1,0 +1,118 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+.sketch-body {
+    background-image: linear-gradient(135deg, #6A11CB 0%, #ED0E88 100%);
+    color: #ffffff;
+    padding: 40px 0;
+    min-height: calc(100vh - 56px);
+}
+
+.sketch-title, .sketch-description {
+    text-align: center;
+}
+
+#sketch-container { 
+    display: flex; 
+    gap: 30px;
+    background: rgba(0,0,0,0.2);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+#parts-sidebar { 
+    width: 220px; 
+    height: 550px; 
+    overflow-y: auto;
+    background: rgba(0,0,0,0.3);
+    border-radius: 10px;
+}
+
+.part-img { 
+    width: 70px; 
+    cursor: pointer; 
+    margin: 5px; 
+}
+
+#sketchCanvas { 
+    border: 2px solid rgba(255,255,255,0.5);
+    background-color: #fff;
+    border-radius: 10px;
+}
+
+.controls-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.chat-box {
+    margin-bottom: 20px;
+}
+</style>
+
+<div class="sketch-body">
+<div class="container">
+
+<h1 class="sketch-title">Sketch Constructor</h1>
+<p class="sketch-description">Describe suspect using AI</p>
+
+<!-- AI INPUT -->
+<div class="chat-box">
+    <input id="descriptionInput"
+           type="text"
+           class="form-control"
+           placeholder="e.g. long face big eyes beard">
+
+    <button id="generateBtn"
+            class="btn btn-success mt-2 w-100">
+        Generate from Description
+    </button>
+
+    <small id="aiOutput"></small>
+</div>
+
+<div id="sketch-container">
+
+<!-- Sidebar -->
+<div id="parts-sidebar">
+{% for category, images in parts.items() %}
+<div class="part-category">
+<h5>{{ category.capitalize() }}</h5>
+
+{% for img_path in images %}
+<img src="{{ url_for('static', filename='sketch_parts/' + img_path) }}"
+     class="part-img"
+     data-part="{{ url_for('static', filename='sketch_parts/' + img_path) }}">
+{% endfor %}
+
+</div>
+{% endfor %}
+</div>
+
+<!-- Canvas -->
+<div>
+<canvas id="sketchCanvas" width="700" height="550"></canvas>
+
+<div class="controls-container">
+    <button id="bringForwardBtn" class="btn btn-info">Bring Forward</button>
+    <button id="sendBackwardBtn" class="btn btn-info">Send Backward</button>
+    <button id="deleteBtn" class="btn btn-warning">Delete</button>
+    <button id="downloadBtn" class="btn btn-success">Download</button>
+    <a href="{{ url_for('recognition') }}" class="btn btn-primary">Recognition</a>
+</div>
+
+</div>
+
+</div>
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+<script src="{{ url_for('static', filename='js/sketch.js') }}"></script>
+{% endblock %}

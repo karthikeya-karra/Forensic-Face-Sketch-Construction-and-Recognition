@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+venv/
+env/
+
+.env
+
+uploads/
+generated/
+
+*.log
+
+.DS_Store

@@ -1,0 +1,199 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<style>
+    .admin-dashboard-body {
+        background-image: linear-gradient(135deg, #007bff 0%, #00d4ff 100%);
+        min-height: calc(100vh - 56px);
+        padding: 50px 0;
+        color: #ffffff;
+    }
+
+    .dashboard-title {
+        text-align: center;
+        margin-bottom: 50px;
+        font-weight: 700;
+    }
+
+    .action-card {
+        background-image: linear-gradient(135deg, #00A9E2 0%, #A5D867 100%);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .modal-content-gradient {
+        background-image: linear-gradient(135deg, #6A11CB 0%, #ED0E88 100%);
+        color: #ffffff;
+        border-radius: 20px;
+    }
+
+    .modal-table {
+        color: #ffffff;
+    }
+
+    .desc-box {
+        white-space: pre-line;
+        max-width: 350px;
+        word-wrap: break-word;
+        font-size: 14px;
+        line-height: 1.4;
+    }
+</style>
+
+<div class="admin-dashboard-body">
+    <div class="container">
+
+        <h1 class="dashboard-title">Admin Control Panel</h1>
+
+        <div class="row justify-content-center g-4">
+
+            <div class="col-md-5">
+                <div class="action-card" data-bs-toggle="modal" data-bs-target="#addPersonModal">
+                    <h3>Add New Person</h3>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="action-card" data-bs-toggle="modal" data-bs-target="#recordsModal">
+                    <h3>Database Records</h3>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{{ url_for('import_dataset_route') }}"
+               class="btn btn-warning btn-lg"
+               onclick="return confirm('Import dataset?')">
+               Import Dataset
+            </a>
+        </div>
+
+    </div>
+</div>
+
+<!-- RECORDS MODAL -->
+
+<div class="modal fade" id="recordsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content modal-content-gradient">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Database Records</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+
+                <form method="POST" action="{{ url_for('delete_multiple') }}" onsubmit="return validateDelete()">
+
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-danger">
+                            Delete Selected
+                        </button>
+
+                        <label class="ms-3">
+                            <input type="checkbox" onclick="toggleAll(this)">
+                            Select All
+                        </label>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table modal-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Select</th>
+                                    <th>Photo</th>
+                                    <th>Name</th>
+                                    <th>Details</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                {% for person in persons %}
+                                <tr>
+
+                                    <td>
+                                        <input type="checkbox" name="selected_ids" value="{{ person.id }}">
+                                    </td>
+
+                                    <td>
+                                        {% if person.image_path %}
+                                            <img src="{{ url_for('uploaded_file', filename=person.image_path) }}" width="80">
+                                        {% else %}
+                                            No Image
+                                        {% endif %}
+                                    </td>
+
+                                    <td>{{ person.name }}</td>
+
+                                    <td>
+                                        <div class="desc-box">
+                                            {{ person.person_details }}
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        <a href="{{ url_for('delete_person', id=person.id) }}"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Delete this person?')">
+                                           Delete
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                                {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center">No records found</td>
+                                </tr>
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+function toggleAll(source) {
+    let checkboxes = document.getElementsByName('selected_ids');
+    for (let i = 0; i < checkboxes.length; i++) {
+        checkboxes[i].checked = source.checked;
+    }
+}
+
+function validateDelete() {
+    let checkboxes = document.getElementsByName('selected_ids');
+    let checked = false;
+
+    for (let i = 0; i < checkboxes.length; i++) {
+        if (checkboxes[i].checked) {
+            checked = true;
+            break;
+        }
+    }
+
+    if (!checked) {
+        alert("Select at least one record to delete");
+        return false;
+    }
+
+    return confirm("Delete selected records?");
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,89 @@
+{
+  "face": [
+    {"file": "head/01.png", "tags": ["round", "wide", "soft"]},
+    {"file": "head/02.png", "tags": ["oval", "medium"]},
+    {"file": "head/03.png", "tags": ["long", "narrow", "sharp"]},
+    {"file": "head/04.png", "tags": ["long", "pointed"]},
+    {"file": "head/05.png", "tags": ["oval", "slim"]},
+    {"file": "head/06.png", "tags": ["round", "soft"]},
+    {"file": "head/07.png", "tags": ["long", "narrow"]},
+    {"file": "head/08.png", "tags": ["round", "wide"]},
+    {"file": "head/09.png", "tags": ["oval", "medium"]},
+    {"file": "head/10.png", "tags": ["long", "sharp"]}
+  ],
+
+  "eyes": [
+    {"file": "eyes/01.png", "tags": ["small"]},
+    {"file": "eyes/02.png", "tags": ["big", "round"]},
+    {"file": "eyes/03.png", "tags": ["medium"]},
+    {"file": "eyes/04.png", "tags": ["big", "round"]},
+    {"file": "eyes/05.png", "tags": ["big"]},
+    {"file": "eyes/06.png", "tags": ["medium"]},
+    {"file": "eyes/07.png", "tags": ["small"]},
+    {"file": "eyes/08.png", "tags": ["big"]},
+    {"file": "eyes/09.png", "tags": ["medium"]},
+    {"file": "eyes/10.png", "tags": ["medium"]},
+    {"file": "eyes/11.png", "tags": ["small"]},
+    {"file": "eyes/12.png", "tags": ["small"]}
+  ],
+
+  "eyebrows": [
+    {"file": "eyebrows/01.png", "tags": ["thin"]},
+    {"file": "eyebrows/02.png", "tags": ["arched"]},
+    {"file": "eyebrows/03.png", "tags": ["medium"]},
+    {"file": "eyebrows/04.png", "tags": ["thick"]},
+    {"file": "eyebrows/05.png", "tags": ["thick"]},
+    {"file": "eyebrows/06.png", "tags": ["thin"]},
+    {"file": "eyebrows/07.png", "tags": ["thin"]},
+    {"file": "eyebrows/08.png", "tags": ["medium"]},
+    {"file": "eyebrows/09.png", "tags": ["medium"]},
+    {"file": "eyebrows/10.png", "tags": ["medium"]},
+    {"file": "eyebrows/11.png", "tags": ["thin"]},
+    {"file": "eyebrows/12.png", "tags": ["thin"]}
+  ],
+
+  "hair": [
+    {"file": "hair/01.png", "tags": ["long", "wavy"]},
+    {"file": "hair/02.png", "tags": ["medium"]},
+    {"file": "hair/03.png", "tags": ["long", "curly"]},
+    {"file": "hair/04.png", "tags": ["medium"]},
+    {"file": "hair/05.png", "tags": ["long"]},
+    {"file": "hair/06.png", "tags": ["short"]},
+    {"file": "hair/07.png", "tags": ["short"]},
+    {"file": "hair/08.png", "tags": ["short", "curly"]},
+    {"file": "hair/09.png", "tags": ["short"]},
+    {"file": "hair/10.png", "tags": ["bald"]},
+    {"file": "hair/11.png", "tags": ["bald"]},
+    {"file": "hair/12.png", "tags": ["long"]}
+  ],
+
+  "nose": [
+    {"file": "nose/01.png", "tags": ["small"]},
+    {"file": "nose/02.png", "tags": ["small"]},
+    {"file": "nose/03.png", "tags": ["small"]},
+    {"file": "nose/04.png", "tags": ["sharp"]},
+    {"file": "nose/05.png", "tags": ["sharp"]},
+    {"file": "nose/06.png", "tags": ["wide"]},
+    {"file": "nose/07.png", "tags": ["sharp"]},
+    {"file": "nose/08.png", "tags": ["wide"]},
+    {"file": "nose/09.png", "tags": ["small"]},
+    {"file": "nose/10.png", "tags": ["wide"]},
+    {"file": "nose/11.png", "tags": ["sharp"]},
+    {"file": "nose/12.png", "tags": ["wide"]}
+  ],
+
+  "beard": [
+    {"file": "mustach/01.png", "tags": ["moustache"]},
+    {"file": "mustach/02.png", "tags": ["moustache"]},
+    {"file": "mustach/03.png", "tags": ["moustache"]},
+    {"file": "mustach/04.png", "tags": ["moustache"]},
+    {"file": "mustach/05.png", "tags": ["moustache"]},
+    {"file": "mustach/06.png", "tags": ["moustache"]},
+    {"file": "mustach/07.png", "tags": ["beard"]},
+    {"file": "mustach/08.png", "tags": ["beard"]},
+    {"file": "mustach/09.png", "tags": ["beard"]},
+    {"file": "mustach/10.png", "tags": ["beard"]},
+    {"file": "mustach/11.png", "tags": ["beard"]},
+    {"file": "mustach/12.png", "tags": ["beard"]}
+  ]
+}
